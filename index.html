@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Question for Diya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+            overflow: hidden;
+        }
+        .font-pacifico {
+            font-family: 'Pacifico', cursive;
+        }
+        .page {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+            transform: scale(0.95);
+        }
+        .page.active {
+            display: flex;
+            opacity: 1;
+            transform: scale(1);
+        }
+        .glass-effect {
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 10;
+            animation: fadeIn 1s ease-in-out;
+            position: relative;
+        }
+        .glass-effect::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            z-index: -1;
+            margin: -1px;
+            border-radius: inherit;
+            background: linear-gradient(to right, #ec4899, #8b5cf6);
+            opacity: 0.3;
+        }
+        .button-glow {
+             box-shadow: 0 0 15px rgba(255, 255, 255, 0.4), 0 0 25px rgba(255, 255, 255, 0.2);
+        }
+        .text-shadow-custom {
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.5);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .falling-item {
+            position: absolute;
+            top: -50px;
+            animation: fall linear infinite;
+            font-size: 1.5rem;
+            z-index: 0;
+            text-shadow: 0 0 5px rgba(0,0,0,0.3);
+        }
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        .quote-text {
+            font-style: italic;
+            color: #fbcfe8;
+            padding-left: 1rem;
+            border-left: 3px solid #db2777;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-rose-400 via-fuchsia-500 to-indigo-500 min-h-screen flex items-center justify-center p-4">
+    <div id="falling-items-container" class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none"></div>
+    <audio id="background-song" loop>
+        <source src="https://files.catbox.moe/b36w5g.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Page 0: Dedication Page -->
+    <div id="page0" class="page active flex-col items-center justify-center text-center text-white">
+        <div class="glass-effect p-8 md:p-16 rounded-3xl shadow-2xl">
+            <h1 class="font-pacifico text-6xl md:text-8xl mb-4 text-shadow-custom">For Diya</h1>
+            <button id="next-btn" class="mt-6 bg-white/20 hover:bg-white/30 text-white font-bold py-3 px-8 rounded-full shadow-lg transform hover:scale-110 transition-transform duration-300 button-glow">
+                Next
+            </button>
+        </div>
+    </div>
+
+    <!-- Initial Start Page -->
+    <div id="start-page" class="page flex-col items-center justify-center text-center text-white">
+        <div class="glass-effect p-8 md:p-16 rounded-3xl shadow-2xl">
+            <h1 class="font-pacifico text-5xl md:text-7xl mb-4 text-shadow-custom">Click to Start</h1>
+            <p class="text-xl md:text-2xl mb-6 text-shadow-custom">Press the button to begin our little story...</p>
+            <button id="start-btn" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-4 px-8 rounded-full shadow-lg transform hover:scale-110 transition-transform duration-300 button-glow">
+                Begin
+            </button>
+        </div>
+    </div>
+
+    <!-- Page 1: The Main Question -->
+    <div id="page1" class="page flex-col items-center justify-center text-center text-white">
+        <h1 class="font-pacifico text-5xl md:text-7xl mb-4 text-shadow-custom">A special question for Diya...</h1>
+        <p class="text-2xl md:text-4xl mb-8 text-shadow-custom">How do you feel about me?</p>
+        <div class="flex flex-col md:flex-row gap-4 items-center">
+            <button onclick="showPage('page3')" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-4 px-8 rounded-full shadow-lg transform hover:scale-110 transition-transform duration-300 button-glow">
+                I Like You 😊
+            </button>
+            <button id="noBtn" class="bg-red-500 hover:bg-red-600 text-white font-bold py-4 px-8 rounded-full shadow-lg transition-all duration-300 absolute md:relative button-glow">
+                No 😠
+            </button>
+        </div>
+    </div>
+
+    <!-- Page 3: "I Like You" Response -->
+    <div id="page3" class="page flex-col items-center justify-center text-center text-white">
+        <div class="glass-effect p-8 md:p-16 rounded-3xl shadow-2xl">
+            <h1 class="font-pacifico text-5xl md:text-7xl mb-4 text-shadow-custom">You 'Like' Me?</h1>
+            <p class="text-xl md:text-2xl mb-6 text-shadow-custom">
+                Yay! That makes me the happiest person alive! 😊
+            </p>
+            <img src="instagram.jpg" alt="A picture of Diya" class="rounded-2xl mx-auto shadow-lg mb-8 w-48 h-48 object-cover">
+            <div class="flex flex-wrap gap-4 justify-center">
+                <button onclick="showPage('page7')" class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-full shadow-lg transform hover:scale-110 transition-transform duration-300 button-glow">
+                    A Thought For You
+                </button>
+                <button onclick="showPage('page6')" class="bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 px-6 rounded-full shadow-lg transform hover:scale-110 transition-transform duration-300 button-glow">
+                    Read a Quote?
+                </button>
+                <button onclick="showPage('page5')" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-6 rounded-full shadow-lg transform hover:scale-110 transition-transform duration-300 button-glow">
+                    Hear a Joke?
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 5: Jokes Page -->
+    <div id="page5" class="page flex-col items-center justify-center text-center text-white">
+        <div class="glass-effect p-8 md:p-12 rounded-3xl shadow-2xl max-w-2xl w-full">
+            <h1 class="font-pacifico text-5xl md:text-6xl mb-6 text-shadow-custom">Some Jokes For You...</h1>
+            <div class="text-lg md:text-xl text-left space-y-4 mb-8 text-shadow-custom">
+                <p><strong>Q:</strong> Are you a magician? <strong>A:</strong> Because whenever I look at you, everyone else disappears!</p>
+                <hr class="border-gray-400 my-4 opacity-50">
+                <p><strong>Q:</strong> Do you have a map? <strong>A:</strong> I keep getting lost in your eyes.</p>
+                <hr class="border-gray-400 my-4 opacity-50">
+                <p><strong>Q:</strong> Are you made of copper and tellurium? <strong>A:</strong> Because you’re Cu-Te!</p>
+                 <hr class="border-gray-400 my-4 opacity-50">
+                <p><strong>Q:</strong> If you were a fruit... <strong>A:</strong> You'd be a 'fine-apple'!</p>
+            </div>
+            <button onclick="showPage('page3')" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-full shadow-lg transform hover:scale-110 transition-transform duration-300 button-glow">
+                Go Back
+            </button>
+        </div>
+    </div>
+
+    <!-- Page 6: Quotes Page -->
+    <div id="page6" class="page flex-col items-center justify-center text-center text-white">
+        <div class="glass-effect p-8 md:p-12 rounded-3xl shadow-2xl max-w-2xl w-full">
+            <h1 class="font-pacifico text-5xl md:text-6xl mb-6 text-shadow-custom">A Quote For You...</h1>
+            <div class="space-y-6 mb-8 text-shadow-custom">
+                <p class="quote-text text-xl">"Whatever our souls are made of, his and mine are the same." - Emily Brontë</p>
+                <p class="quote-text text-xl">"You are my heart, my life, my one and only thought." - Arthur Conan Doyle</p>
+            </div>
+            <button onclick="showPage('page3')" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-full shadow-lg transform hover:scale-110 transition-transform duration-300 button-glow">
+                Go Back
+            </button>
+        </div>
+    </div>
+    
+    <!-- Page 7: You Make Me Happy Page -->
+    <div id="page7" class="page flex-col items-center justify-center text-center text-white">
+        <div class="glass-effect p-8 md:p-12 rounded-3xl shadow-2xl max-w-2xl w-full">
+            <h1 class="font-pacifico text-5xl md:text-6xl mb-6 text-shadow-custom">You're My Happiness</h1>
+            <img src="instagram.jpg" alt="A picture of Diya" class="rounded-2xl mx-auto shadow-lg mb-8 w-48 h-48 object-cover">
+            <div class="space-y-4 mb-8 text-shadow-custom text-xl">
+                <p>Just so you know, seeing you smile is the best part of my day.</p>
+                <p>You have a way of turning ordinary moments into something magical.</p>
+            </div>
+            <button onclick="showPage('page3')" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-full shadow-lg transform hover:scale-110 transition-transform duration-300 button-glow">
+                Go Back
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- Page Navigation & Audio Control ---
+        const nextBtn = document.getElementById('next-btn');
+        const startBtn = document.getElementById('start-btn');
+        const backgroundSong = document.getElementById('background-song');
+        let currentPage = 'page0'; // Start at the new dedication page
+
+        nextBtn.addEventListener('click', () => {
+            backgroundSong.play().catch(error => console.error("Audio play failed:", error));
+            showPage('start-page');
+        });
+
+        startBtn.addEventListener('click', () => {
+            showPage('page1');
+        });
+
+        function showPage(pageId) {
+            const currentPageElement = document.getElementById(currentPage);
+            const nextPageElement = document.getElementById(pageId);
+
+            if (currentPageElement) {
+                currentPageElement.classList.remove('active');
+            }
+            if (nextPageElement) {
+                 setTimeout(() => {
+                    nextPageElement.classList.add('active');
+                    currentPage = pageId;
+                }, 100);
+            }
+        }
+
+        // --- Moving Button Logic ---
+        const noBtn = document.getElementById('noBtn');
+        const moveButton = () => {
+            const bodyRect = document.body.getBoundingClientRect();
+            const buttonRect = noBtn.getBoundingClientRect();
+
+            const maxLeft = bodyRect.width - buttonRect.width;
+            const maxTop = bodyRect.height - buttonRect.height;
+            
+            let randomLeft = Math.floor(Math.random() * maxLeft);
+            let randomTop = Math.floor(Math.random() * maxTop);
+
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${randomLeft}px`;
+            noBtn.style.top = `${randomTop}px`;
+        };
+        
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('click', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+        
+        // --- Background Falling Animation ---
+        const fallingItemsContainer = document.getElementById('falling-items-container');
+        const items = ['💖', '🌸', '❤️', '🌹', '✨'];
+
+        function createFallingItem() {
+            const item = document.createElement('div');
+            item.classList.add('falling-item');
+            
+            item.textContent = items[Math.floor(Math.random() * items.length)];
+            item.style.left = `${Math.random() * 100}vw`;
+            item.style.animationDuration = `${Math.random() * 5 + 7}s`; // 7 to 12 seconds
+            item.style.fontSize = `${Math.random() * 1 + 1}rem`; // 1rem to 2rem
+            
+            fallingItemsContainer.appendChild(item);
+
+            setTimeout(() => {
+                item.remove();
+            }, 12000);
+        }
+
+        setInterval(createFallingItem, 400);
+        
+        // Set the initial page
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('page0');
+        });
+
+    </script>
+</body>
+</html>
